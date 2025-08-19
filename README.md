@@ -1,5 +1,5 @@
 
-# 🛒 MERN  E-Commerce Platform
+# 🛒 MERN  E-Commerce One Cart 
 
 A full-stack **E-Commerce web application** built with the **MERN stack** (MongoDB, Express.js, React.js, Node.js).  
 It includes **user authentication, product management, admin portal, cloud-based media uploads, and payment/order tracking**.
