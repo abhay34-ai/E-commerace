@@ -1,13 +1,15 @@
 import React, { useState, useContext } from 'react';
-import './AuthForm.css';
+import './styles/AuthForm.css';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { authDataContext } from '../context/AuthContext';
-
+import { userDataContext } from '../context/UserContext';
+import { auth, provider } from "../../utils/firebase";
+import { signInWithPopup } from "firebase/auth";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+  const{fetchUser}=useContext(userDataContext)
   const { serverUrl } = useContext(authDataContext);
   const navigate = useNavigate();
 
@@ -21,6 +23,7 @@ const Login = () => {
         { withCredentials: true }
       );
       console.log("✅ Login successful:", res.data);
+      fetchUser()
       navigate('/'); // Redirect after login
     } catch (error) {
       console.error("❌ Login failed:", error.response?.data || error.message);
@@ -28,19 +31,44 @@ const Login = () => {
     }
   };
 
+  // Google login
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      await axios.post(
+        `${serverUrl}/api/auth/google-login`,
+        { name: user.displayName, email: user.email },
+        { withCredentials: true }
+      );
+
+      fetchUser();
+      navigate('/');
+    } catch (error) {
+      alert("Google login failed");
+    }
+  };
+
+
+
+
+
   return (
     <div className="auth-page">
         <div className="auth-box">
 
      <div className="google-login">
-      <p>or</p>
-      <a href="http://localhost:5000/api/auth/google">
-        <img
-          src="https://developers.google.com/identity/images/btn_google_signin_dark_normal_web.png"
-          alt="Sign in with Google"
-          style={{ width: "200px", cursor: "pointer" }}
-        />
-      </a>
+     
+     <div className="google-login">
+          <p>or</p>
+          <img
+            src="https://developers.google.com/identity/images/btn_google_signin_dark_normal_web.png"
+            alt="Sign in with Google"
+            style={{ width: "200px", cursor: "pointer" }}
+            onClick={handleGoogleLogin}
+          />
+        </div>
     </div>
 
         

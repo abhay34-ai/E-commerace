@@ -1,15 +1,21 @@
 import React, { useState } from 'react';
-import './AuthForm.css';
+import './styles/AuthForm.css';
 import { useContext } from 'react';
 import { authDataContext } from '../context/AuthContext';
+import { userDataContext } from '../context/UserContext';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { auth, provider } from "../../utils/firebase";
+import { signInWithPopup } from "firebase/auth";
 
 
 const Register = () => {
  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const{fetchUser}=useContext(userDataContext)
+  // Firebase imports
+
 
  let {serverUrl}=useContext(authDataContext)
   const navigate = useNavigate();
@@ -25,6 +31,7 @@ const Register = () => {
       );
 
       console.log("✅ Registration successful", res.data);
+      fetchUser()
       navigate('/login'); 
     } catch (error) {
       console.error("❌ Registration failed:", error.response?.data || error.message);
@@ -36,7 +43,28 @@ const Register = () => {
 
 
 
-  
+  // Google login
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      await axios.post(
+        `${serverUrl}/api/auth/google-login`,
+        { name: user.displayName, email: user.email },
+        { withCredentials: true }
+      );
+
+      fetchUser();
+      navigate('/');
+    } catch (error) {
+      alert("Google login failed");
+    }
+  };
+
+
+
+
 
   return (
     <div className="auth-page">
@@ -48,15 +76,17 @@ const Register = () => {
 
 
          <div className="google-login">
-      <p>or</p>
+     
       
-        <img
-          src="https://developers.google.com/identity/images/btn_google_signin_dark_normal_web.png"
-          alt="Sign in with Google"
-          style={{ width: "200px", cursor: "pointer" }}
-        
-        />
-    
+        <div className="google-login">
+          <p>or</p>
+          <img
+            src="https://developers.google.com/identity/images/btn_google_signin_dark_normal_web.png"
+            alt="Sign in with Google"
+            style={{ width: "200px", cursor: "pointer" }}
+            onClick={handleGoogleLogin}
+          />
+        </div>
     </div>
         <form className="auth-form" onSubmit={handleRegister}>
           <input type="text" placeholder="Name" onChange={(e) => setName(e.target.value)} value={name} required />

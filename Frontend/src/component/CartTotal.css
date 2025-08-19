@@ -1,0 +1,33 @@
+.cart-total-container {
+  width: 100%;
+  margin-left: 30px;
+}
+
+.cart-total-header {
+  font-size: 20px;
+  padding: 10px 0;
+}
+
+.cart-total-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  padding: 30px;
+  border: 2px solid #4d8890;
+  background-color: #1a1a1a; /* Dark background for contrast */
+  color: white;
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  padding: 10px;
+}
+
+.cart-total-box hr {
+  border: none;
+  border-top: 1px solid #4d8890;
+}

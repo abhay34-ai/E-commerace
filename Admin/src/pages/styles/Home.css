@@ -1,0 +1,145 @@
+.home-container {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to left, #141414, #0c2025);
+    color: white;
+    display: flex;
+    flex-direction: row;
+}
+
+/* Sidebar stays fixed on the left */
+.sidebar {
+    position: fixed;
+    top: 60px; /* height of nav */
+    left: 0;
+    width: 18%;
+    height: calc(100vh - 60px);
+}
+
+/* Nav stays fixed on top */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: rgba(220, 219, 219, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+/* Main content shifts right so it doesn't overlap sidebar */
+.home-content {
+    margin-left: 18%;
+    margin-top: 60px; /* space for navbar */
+    padding: 2rem;
+    flex: 1;
+}
+
+.home-title {
+    font-size: 35px;
+    color: #afe2f2;
+}
+
+.home-sections {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+/* ===== Responsive adjustments ===== */
+
+/* Tablets and small desktops */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 25%;
+    }
+    .home-content {
+        margin-left: 25%;
+    }
+}
+
+/* Large mobile & portrait tablets */
+@media (max-width: 768px) {
+    .home-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        top: 0;
+    }
+    .home-content {
+        margin-left: 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 1rem;
+    }
+    .home-title {
+        font-size: 24px;
+    }
+    .home-sections {
+        gap: 20px;
+    }
+}
+
+
+
+
+
+/* ===== Responsive Sidebar ===== */
+
+/* Tablets and small desktops */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 22%;
+    }
+    .home-content {
+        margin-left: 22%;
+    }
+}
+
+/* Large mobile & portrait tablets */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        top: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 1rem;
+        background-color: rgba(20, 20, 20, 0.95); /* subtle background */
+    }
+    .home-content {
+        margin-left: 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .sidebar {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+    }
+    .sidebar a, 
+    .sidebar button {
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+

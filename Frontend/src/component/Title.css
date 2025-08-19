@@ -1,0 +1,41 @@
+.title-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* space between text1 and text2 */
+  margin: 40px 0;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+}
+
+.title-text {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* First word color */
+.title-text:first-child {
+  color: white;
+}
+
+/* Second word color */
+.title-text:last-child {
+  color: #ff9800;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .title-text {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-text {
+    font-size: 1.2rem;
+  }
+}

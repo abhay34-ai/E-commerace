@@ -1,0 +1,96 @@
+.policy-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to left, #141414, #0c2025);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 50px;
+}
+
+.policy-header {
+  height: 8%;
+  width: 100%;
+  text-align: center;
+  margin-top: 70px;
+}
+
+.policy-subtitle {
+  width: 100%;
+  margin: auto;
+  font-size: 13px;
+  padding: 0 10px;
+  color: #bcdfff;
+}
+
+@media (min-width: 768px) {
+  .policy-subtitle {
+    font-size: 20px;
+  }
+}
+
+.policy-cards {
+  width: 100%;
+  min-height: 20%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+}
+
+@media (min-width: 1024px) {
+  .policy-cards {
+    gap: 50px;
+    min-height: 50%;
+  }
+}
+
+.policy-card {
+  width: 400px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.policy-icon {
+  width: 30px;
+  height: 30px;
+  color: #90b9ff;
+}
+
+@media (min-width: 768px) {
+  .policy-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.policy-title {
+  font-weight: 600;
+  font-size: 19px;
+  color: #a5e8f7;
+}
+
+@media (min-width: 768px) {
+  .policy-title {
+    font-size: 25px;
+  }
+}
+
+.policy-text {
+  font-weight: 600;
+  font-size: 12px;
+  color: aliceblue;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .policy-text {
+    font-size: 18px;
+  }
+}

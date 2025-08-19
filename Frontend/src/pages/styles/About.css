@@ -1,0 +1,85 @@
+.about-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to left, #141414, #0c2025);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  gap: 50px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.about-image-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.about-image {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.about-text {
+  color: white;
+  max-width: 700px;
+  padding: 10px;
+}
+
+.about-text h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.why-choose-us {
+  width: 100%;
+  text-align: center;
+}
+
+.choose-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.choose-card {
+  flex: 1 1 300px;
+  max-width: 350px;
+  min-height: 250px;
+  border: 1px solid #ccc;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(2px);
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.choose-card b {
+  color: #bff1f9;
+  font-size: 20px;
+}
+
+@media (min-width: 1024px) {
+  .about-content {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-image {
+    width: 65%;
+  }
+}

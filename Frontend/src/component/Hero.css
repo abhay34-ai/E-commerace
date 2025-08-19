@@ -1,0 +1,69 @@
+.hero-container {
+  position: relative;
+  width: 40%;
+  height: 100%;
+}
+
+/* Text block */
+.hero-text {
+  position: absolute;
+  color: #88d9ee;
+  font-size: 20px;
+  left: 10%;
+  top: 10px;
+}
+
+/* Medium screens (min-width: 768px) */
+@media (min-width: 768px) {
+  .hero-text {
+    font-size: 40px;
+    left: 10%;
+    top: 90px;
+  }
+}
+
+/* Large screens (min-width: 1024px) */
+@media (min-width: 1024px) {
+  .hero-text {
+    font-size: 55px;
+    left: 10%;
+    top: 130px;
+  }
+}
+
+/* Dots container */
+.hero-dots {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  left: 10%;
+  top: 160px;
+}
+
+/* Medium screens */
+@media (min-width: 768px) {
+  .hero-dots {
+    top: 400px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1024px) {
+  .hero-dots {
+    top: 500px;
+  }
+}
+
+/* Dot styles */
+.dot {
+  width: 14px;
+  height: 14px;
+  color: white;
+  cursor: pointer;
+}
+
+.dot.active {
+  color: #f97316; /* Tailwind's orange-400 hex */
+}

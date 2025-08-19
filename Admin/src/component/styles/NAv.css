@@ -1,0 +1,53 @@
+.navbar {
+    width: 50vw;
+    background-color: rgba(220, 219, 219, 0.97);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo {
+    width: 32px;
+    height: auto;
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: black;
+    font-family: sans-serif;
+}
+
+.logout-btn {
+    font-size: 0.9rem;
+    background-color: black;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    border-color: cyan;
+    background-color: #222;
+}
+
+
+
+
+

@@ -1,0 +1,100 @@
+/* General page styling */
+.home-container {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #222;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar h1 {
+  color: white;
+  font-size: 20px;
+  margin: 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin: 0;
+}
+
+.nav-links li {
+  display: inline;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* Home content */
+.home-content {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.home-content h2 {
+  color: #333;
+  font-size: 28px;
+}
+
+.home-content p {
+  color: #666;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 10px auto;
+}
+
+.home-page {
+  position: relative;
+  padding-top: 70px;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background: linear-gradient(to left, #141414, #0c2025);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-title {
+  margin: 20px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.hero-wrapper {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  position: relative;
+}
+
+/* Responsive heights similar to your Tailwind breakpoints */
+
+@media (max-width: 1024px) {
+  .hero-wrapper {
+    height: 50vh;
+    max-height: 50vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-wrapper {
+    height: 30vh;
+    max-height: 30vh;
+  }
+}

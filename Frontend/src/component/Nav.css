@@ -1,0 +1,274 @@
+/* Nav.css */
+
+* {
+  box-sizing: border-box;
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background-color: #222;
+  color: white;
+  height: 60px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  height: 45px;
+  width: 45px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+}
+
+.logo-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: #ffb347; /* subtle gold */
+}
+
+/* Nav Links */
+.nav-list {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.nav-item {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  transition: background-color 0.3s, color 0.3s, transform 0.15s;
+}
+
+.nav-item:hover,
+.nav-item:focus {
+  background-color: #ff9800;
+  color: #222;
+  outline: none;
+  transform: scale(1.1);
+}
+
+.nav-item:active {
+  background-color: #cc7a00;
+  color: #222;
+  transform: scale(0.95);
+}
+
+/* Right side icons container */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+/* Icon buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.7rem;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover,
+.icon-btn:focus {
+  background-color: #ff9800;
+  color: #222;
+  outline: none;
+  transform: scale(1.1);
+}
+
+.icon-btn:active {
+  background-color: #cc7a00;
+  color: #222;
+  transform: scale(0.95);
+}
+
+/* Cart Icon Wrapper */
+.cart-icon-wrapper {
+  position: relative;
+  font-size: 1.7rem;
+  cursor: pointer;
+  color: white;
+  transition: color 0.3s;
+}
+
+.cart-icon-wrapper:hover,
+.cart-icon-wrapper:focus {
+  color: #ff9800;
+  outline: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: red;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 50%;
+  min-width: 20px;
+  text-align: center;
+  box-shadow: 0 0 3px rgba(0,0,0,0.5);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* User Initial Circle */
+.user-initial {
+  background-color: #ff9800;
+  color: #222;
+  font-weight: 700;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.15s;
+  user-select: none;
+}
+
+.user-initial:hover,
+.user-initial:focus {
+  background-color: #cc7a00;
+  outline: none;
+  transform: scale(1.1);
+}
+
+.user-initial:active {
+  background-color: #b36b00;
+  transform: scale(0.95);
+}
+
+/* Search Input Wrapper */
+.search-wrapper {
+  position: absolute;
+  top: 60px;                /* just below navbar */
+  left: 50%;                /* start at center */
+  transform: translateX(-50%); /* shift left by 50% of its own width to center */
+  background-color: #333;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+  z-index: 100;
+  width: 320px;             /* or any width you like */
+  max-width: 90vw;          /* responsive */
+}
+
+/* Search Input */
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: #555;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+.search-input::placeholder {
+  color: #ccc;
+}
+
+.search-input:focus {
+  background-color: #666;
+}
+
+/* Responsive: stack nav on small screens */
+@media (max-width: 720px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 20px;
+  }
+
+  .nav-list {
+    justify-content: flex-start;
+    width: 100%;
+    margin: 10px 0 0 0;
+    gap: 12px;
+  }
+
+  .nav-item {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  .search-wrapper {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: none;
+    padding: 6px 0;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+
+.profile-wrapper {
+  position: absolute;
+  top: 60px;            /* just below navbar */
+  right: 40px;          /* align with right padding of navbar */
+  background-color: #333;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+  padding: 10px 0;
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+}
+
+.profile-wrapper li {
+  list-style: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.profile-wrapper li:hover,
+.profile-wrapper li:focus {
+  background-color: #ff9800;
+  color: #222;
+  outline: none;
+}

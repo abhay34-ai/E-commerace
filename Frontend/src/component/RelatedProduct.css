@@ -1,0 +1,17 @@
+.related-container {
+  margin: 40px auto;
+  padding: 0 60px;
+}
+
+.related-title {
+  margin-left: 20px;
+}
+
+.related-products {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: center;
+}

@@ -1,0 +1,47 @@
+.best-seller-container {
+  padding: 40px 20px;
+  background: #2f3337;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.best-seller-heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.title-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.subtitle {
+  font-weight: 600;
+  font-size: 12px;
+  color: aliceblue;
+  text-align: center;
+}
+
+
+/* Grid layout same as LatestCollection */
+.cards-flex {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .best-seller-heading {
+    font-size: 1.5rem;
+  }
+  .cards-flex {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+}
